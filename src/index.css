@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #f97316;       /* Tailwind Orange 500 */
+  --color-primary-hover: #ea580c; /* Tailwind Orange 600 */
+  --color-on-primary: #ffffff;
+  
+  --color-surface: #f3f4f6;       /* Clean light gray background */
+  --color-surface-card: #ffffff;  /* White card background */
+  
+  --color-text-main: #111827;     /* Dark gray text */
+  --color-text-muted: #6b7280;    /* Muted gray text */
+
+  --color-border: #e5e7eb;        /* Light border color */
+  --color-danger: #ef4444;        /* Tailwind Red 500 */
+}
+
+@layer base {
+  body {
+    @apply bg-surface text-text-main font-sans antialiased;
+  }
+}
+
+/* Custom Scrollbar for a cleaner UI */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-border rounded-full;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-text-muted;
+}
+
+/* Print Styles for Invoice Modal */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printable-invoice, #printable-invoice * {
+    visibility: visible;
+  }
+  #printable-invoice {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+}
